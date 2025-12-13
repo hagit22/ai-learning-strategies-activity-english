@@ -9,6 +9,39 @@ class ActivityAnalytics {
             lastSaved: null
         };
         this.loadProgress();
+        this.startTimer();
+        console.log('✅ Analytics loaded successfully!');
+    }
+
+    startTimer() {
+        // Update time display every second
+        setInterval(() => {
+            this.updateDisplay();
+        }, 1000);
+    }
+
+    updateDisplay() {
+        // Update time
+        const timeEl = document.getElementById('timeDisplay');
+        if (timeEl) {
+            timeEl.textContent = this.getTimeSpent();
+        }
+
+        // Update moves
+        const movesEl = document.getElementById('movesDisplay');
+        if (movesEl) {
+            movesEl.textContent = this.sessionData.moves;
+        }
+
+        // Update ranked count
+        const rankedEl = document.getElementById('rankedDisplay');
+        if (rankedEl) {
+            const dropZones = document.querySelectorAll('.drop-zone');
+            const filledCount = Array.from(dropZones).filter(zone =>
+                zone.querySelector('.strategy-block')
+            ).length;
+            rankedEl.textContent = `${filledCount}/8`;
+        }
     }
 
     trackMove(fromLocation, toLocation, strategyId) {
@@ -21,6 +54,7 @@ class ActivityAnalytics {
             strategy: strategyId
         });
         this.saveProgress();
+        this.updateDisplay();
     }
 
     checkCompletion() {
@@ -159,6 +193,7 @@ class ActivityAnalytics {
             lastSaved: null
         };
         localStorage.removeItem('aiLearningActivity');
+        this.updateDisplay();
     }
 }
 

@@ -31,12 +31,41 @@
         .header {
             text-align: center;
             margin-bottom: 30px;
+            position: relative;
         }
 
         .header h1 {
             color: #667eea;
             font-size: 2.5em;
             margin-bottom: 20px;
+        }
+
+        .stats-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1em;
+        }
+
+        .stat-display .label {
+            opacity: 0.9;
+        }
+
+        .stat-display .value {
+            font-weight: bold;
+            font-size: 1.3em;
         }
 
         .story-box {
@@ -410,6 +439,20 @@
     <div class="container">
         <div class="header">
             <h1>🎯 AI Learning Strategies</h1>
+            <div class="stats-bar">
+                <div class="stat-display">
+                    <span class="label">⏱️ Time:</span>
+                    <span class="value" id="timeDisplay">0m 0s</span>
+                </div>
+                <div class="stat-display">
+                    <span class="label">🔄 Moves:</span>
+                    <span class="value" id="movesDisplay">0</span>
+                </div>
+                <div class="stat-display">
+                    <span class="label">📦 Ranked:</span>
+                    <span class="value" id="rankedDisplay">0/8</span>
+                </div>
+            </div>
         </div>
 
         <div class="story-box">
